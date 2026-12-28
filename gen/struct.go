@@ -46,6 +46,15 @@ func (s structType) primaryKey() (string, string, string) {
 			return f.Name, f.ColumnName(), f.Type
 		}
 	}
+	// Prefer the conventional ID spelling, but use the declared field
+	// name and type when the model uses Id instead.
+	for _, name := range []string{"ID", "Id"} {
+		for _, f := range s.Fields {
+			if f.Name == name {
+				return f.Name, f.ColumnName(), f.Type
+			}
+		}
+	}
 	return "ID", "id", "int"
 }
 
